@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+:root {
+  /* Logo-gato: midnight + electric blue + ice */
+  --ink: #050a18;
+  --ink-soft: #0a1228;
+  --paper: #e8f4ff;
+  --paper-muted: #9bb4cc;
+  --ember: #2b9fff;
+  --ember-deep: #0080ff;
+  --glow: #2b9fff;
+  --glow-deep: #0080ff;
+  --ice: #e0f7ff;
+  --mist: #7a92ab;
+  --mist-soft: #4d6278;
+  --line: color-mix(in oklab, var(--paper) 12%, transparent);
+  --glow-soft: color-mix(in oklab, var(--glow) 28%, transparent);
+  --header-height: calc(4.5rem + env(safe-area-inset-top, 0px));
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --letterbox: max(2.25rem, 4.5vh, var(--safe-bottom));
+  --film-chrome-h: 4.75rem;
+  --maker-chrome-h: 4.75rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --film-chrome-h: 5.25rem;
+    --maker-chrome-h: 5.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --film-chrome-h: 5.75rem;
+    --maker-chrome-h: 5.75rem;
+  }
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-paper-muted: var(--paper-muted);
+  --color-ember: var(--ember);
+  --color-ember-deep: var(--ember-deep);
+  --color-glow: var(--glow);
+  --color-glow-deep: var(--glow-deep);
+  --color-ice: var(--ice);
+  --color-mist: var(--mist);
+  --color-mist-soft: var(--mist-soft);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--glow) 55%, transparent);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--glow);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), ui-serif, Georgia, serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .grain {
+    position: relative;
+  }
+
+  .grain::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  .ink-highlight {
+    background-image: linear-gradient(
+      120deg,
+      color-mix(in oklab, var(--glow) 55%, transparent) 0%,
+      color-mix(in oklab, var(--glow) 30%, transparent) 100%
+    );
+    background-repeat: no-repeat;
+    background-size: 0% 88%;
+    background-position: 0 75%;
+    transition: background-size 0.9s var(--ease-ink);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .ink-highlight.is-on,
+  .ink-highlight[data-active="true"] {
+    background-size: 100% 88%;
+  }
+
+  .section-pad {
+    padding-inline-start: max(var(--safe-left), clamp(1.25rem, 4vw, 4rem));
+    padding-inline-end: max(var(--safe-right), clamp(1.25rem, 4vw, 4rem));
+  }
+
+  .prose-about {
+    max-width: 42rem;
+    font-size: clamp(1.05rem, 1.1vw + 0.85rem, 1.2rem);
+    line-height: 1.75;
+    color: color-mix(in oklab, var(--paper) 88%, var(--mist));
+  }
+
+  .prose-about p + p {
+    margin-top: 1.25rem;
+  }
+
+  .film-letterbox {
+    box-shadow:
+      inset 0 var(--letterbox) 0 0 #000,
+      inset 0 calc(var(--letterbox) * -1) 0 0 #000;
+  }
+
+  /* Initial state in CSS so React re-renders don't wipe GSAP autoAlpha */
+  [data-film-scene] {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  [data-film-frames] {
+    z-index: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s ease,
+      visibility 0.2s ease;
+  }
+
+  [data-film-frames][data-film-frames-active="true"] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .film-vignette::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: radial-gradient(
+      ellipse at center,
+      transparent 40%,
+      color-mix(in oklab, var(--ink) 72%, transparent) 100%
+    );
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: 100;
+  border-radius: 999px;
+  background: var(--glow);
+  color: var(--ink);
+  padding: 0.65rem 1.1rem;
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: max(1rem, var(--safe-top));
+}
+
+.page-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 60;
+  height: 2px;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--glow-deep), var(--ice));
+  pointer-events: none;
+}

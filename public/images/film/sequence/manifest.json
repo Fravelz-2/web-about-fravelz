@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "fps": 12,
+  "width": 1280,
+  "height": 720,
+  "frameCount": 202,
+  "framePattern": "frame_%04d.webp",
+  "basePath": "/images/film/sequence",
+  "provisional": true,
+  "cues": [
+    {
+      "sceneId": "infancia",
+      "frameStart": 44,
+      "frameEnd": 96
+    },
+    {
+      "sceneId": "anos-despues",
+      "frameStart": 101,
+      "frameEnd": 113
+    },
+    {
+      "sceneId": "primera-maquina",
+      "frameStart": 117,
+      "frameEnd": 191
+    }
+  ],
+  "posters": {
+    "start": "frame_0001.webp",
+    "soledad": "frame_0070.webp",
+    "youtube": "frame_0154.webp"
+  }
+}

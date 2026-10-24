@@ -26,7 +26,7 @@ Private site at [about-fravelz.vercel.app](https://about-fravelz.vercel.app), wi
   </a>
 </p>
 
-## ✨ Features
+## Features
 
 - A scroll piece, personal memory.
 - CI in `ci.yml` and `pnpm test:e2e`.
@@ -35,12 +35,12 @@ Private site at [about-fravelz.vercel.app](https://about-fravelz.vercel.app), wi
 > [!NOTE]
 > It is personal memory published in private. It is not the page that presents the work.
 
-## 🛠️ Tech stack
+## Tech stack
 
 - **Next.js and React** — the piece.
 - **pnpm** — `pnpm dev` and `pnpm test:e2e`.
 
-## 🚀 Quick start
+## Quick start
 
 ```bash
 pnpm install
@@ -50,20 +50,20 @@ pnpm dev
 > [!IMPORTANT]
 > There is no unit `pnpm test`. The browser test is `pnpm test:e2e`.
 
-## 📖 Usage
+## Usage
 
 `pnpm dev` walks the piece locally. `pnpm ci` is the check that groups the repo.
 
 > [!TIP]
 > If someone asks for the portfolio, do not link this site. Link the piece that is the portfolio.
 
-## 🤝 Contributing
+## Contributing
 
 > [!CAUTION]
 > It is closed as memory. Polishing it further does not turn it into the portfolio.
 
 Repository by [FraVelz](https://github.com/FraVelz). The repository is private.
 
-## 📄 License
+## License
 
 This repository does not include a license file.

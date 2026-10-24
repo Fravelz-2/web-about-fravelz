@@ -26,7 +26,7 @@ Sitio privado en [about-fravelz.vercel.app](https://about-fravelz.vercel.app), c
   </a>
 </p>
 
-## ✨ Características
+## Características
 
 - Una pieza de scroll, de memoria personal.
 - CI en `ci.yml` y `pnpm test:e2e`.
@@ -35,12 +35,12 @@ Sitio privado en [about-fravelz.vercel.app](https://about-fravelz.vercel.app), c
 > [!NOTE]
 > Es memoria personal publicada en privado. No es la página que presenta el trabajo.
 
-## 🛠️ Tecnologías
+## Tecnologías
 
 - **Next.js y React** — la pieza.
 - **pnpm** — `pnpm dev` y `pnpm test:e2e`.
 
-## 🚀 Inicio rápido
+## Inicio rápido
 
 ```bash
 pnpm install
@@ -50,20 +50,20 @@ pnpm dev
 > [!IMPORTANT]
 > No hay `pnpm test` de unidad. La prueba de navegador es `pnpm test:e2e`.
 
-## 📖 Uso
+## Uso
 
 `pnpm dev` recorre la pieza en local. `pnpm ci` es el chequeo que agrupa el repo.
 
 > [!TIP]
 > Si alguien pide el portafolio, no enlaces este sitio. Enlaza la pieza que sí es el portafolio.
 
-## 🤝 Contribuir
+## Contribuir
 
 > [!CAUTION]
 > Está cerrado como memoria. Seguir puliéndolo no lo convierte en portafolio.
 
 Repositorio de [FraVelz](https://github.com/FraVelz). El repositorio es privado.
 
-## 📄 Licencia
+## Licencia
 
 Este repositorio no incluye un archivo de licencia.

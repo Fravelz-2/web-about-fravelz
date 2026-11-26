@@ -11,12 +11,16 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "ci": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm build",
+    "react:doctor": "react-doctor . --verbose",
+    "ci": "pnpm run lint && pnpm run typecheck && pnpm run format:check && pnpm run test && pnpm run react:doctor && pnpm run build",
     "film:frames": "./scripts/extract-film-frames.sh",
     "film:frames:provisional": "./scripts/extract-film-frames.sh --provisional"
   },
@@ -41,7 +45,9 @@
     "eslint-config-next": "16.2.12",
     "prettier": "^3.9.6",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "react-doctor": "^0.9.23",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.10"
   }
 }

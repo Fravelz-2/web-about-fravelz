@@ -58,6 +58,13 @@ jobs:
       - name: Format check
         run: pnpm format:check
 
+      - name: Unit tests
+        run: pnpm test
+
+      - name: React Doctor
+        continue-on-error: true
+        run: pnpm react:doctor
+
   build:
     name: Build
     runs-on: ubuntu-latest

@@ -25,6 +25,7 @@
     "film:frames:provisional": "./scripts/extract-film-frames.sh --provisional"
   },
   "dependencies": {
+    "@iconify/react": "^6.0.4",
     "@vercel/analytics": "^2.0.1",
     "animejs": "^4.5.0",
     "clsx": "^2.1.1",

@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   filmFrameArc,
   filmFrameScenes,
@@ -11,66 +10,11 @@ import {
   filmSequenceManifest,
   filmStillScenes,
   type FilmFrameManifest,
-  type FilmKen,
-  type FilmScene,
 } from "@/content/film";
 import { FilmChrome } from "./FilmChrome";
 import { FilmFrameSequence } from "./FilmFrameSequence";
 import { FilmSceneLayer } from "./FilmSceneLayer";
-
-gsap.registerPlugin(ScrollTrigger);
-
-function kenVars(ken: FilmKen) {
-  switch (ken) {
-    case "in":
-      return { from: { scale: 1.12 }, to: { scale: 1 } };
-    case "out":
-      return { from: { scale: 1 }, to: { scale: 1.14 } };
-    case "left":
-      return { from: { xPercent: 4, scale: 1.08 }, to: { xPercent: -4, scale: 1.08 } };
-    case "right":
-      return { from: { xPercent: -4, scale: 1.08 }, to: { xPercent: 4, scale: 1.08 } };
-  }
-}
-
-function scheduleStillScene(
-  tl: gsap.core.Timeline,
-  pin: HTMLElement,
-  scene: FilmScene,
-  start: number,
-  end: number,
-  fade: number,
-  isFirst: boolean,
-  isLast: boolean,
-) {
-  const layer = pin.querySelector<HTMLElement>(`[data-film-scene="${scene.id}"]`);
-  const kenEl = pin.querySelector<HTMLElement>(`[data-film-ken="${scene.id}"]`);
-  const caption = pin.querySelector<HTMLElement>(`[data-film-caption="${scene.id}"]`);
-  if (!layer) return;
-
-  gsap.set(layer, { autoAlpha: isFirst ? 1 : 0 });
-  if (caption) gsap.set(caption, { y: isFirst ? 0 : 28, autoAlpha: isFirst ? 1 : 0 });
-
-  if (!isFirst) {
-    tl.to(layer, { autoAlpha: 1, duration: fade }, start);
-    if (caption) {
-      tl.to(caption, { y: 0, autoAlpha: 1, duration: fade * 1.4 }, start);
-    }
-  }
-
-  if (!isLast) {
-    tl.to(layer, { autoAlpha: 0, duration: fade }, end - fade);
-    if (caption) {
-      tl.to(caption, { y: -20, autoAlpha: 0, duration: fade }, end - fade);
-    }
-  }
-
-  if (kenEl) {
-    const { from, to } = kenVars(scene.ken);
-    gsap.set(kenEl, from);
-    tl.fromTo(kenEl, from, { ...to, duration: end - start }, start);
-  }
-}
+import { useFilmScroll } from "./useFilmScroll";
 
 export function FilmFeature() {
   const pinRef = useRef<HTMLDivElement>(null);
@@ -142,83 +86,22 @@ export function FilmFeature() {
     setFrameCueId(id);
   }, []);
 
-  useEffect(() => {
-    if (reduced) return;
-    const pin = pinRef.current;
-    const track = trackRef.current;
-    if (!pin || !track) return;
+  const onProgress = useCallback((p: number) => {
+    setProgress(p);
+  }, []);
 
-    const ctx = gsap.context(() => {
-      const titleEl = pin.querySelector('[data-film-scene="title"]');
-      // Ensure first still is visible even before ScrollTrigger measures.
-      if (titleEl) gsap.set(titleEl, { autoAlpha: 1 });
-
-      const tl = gsap.timeline({
-        defaults: { ease: "none" },
-        scrollTrigger: {
-          trigger: track,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: true,
-          pin: pin,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            setProgress(self.progress);
-          },
-        },
-      });
-
-      const fadeUnit = 0.08 / totalUnits;
-      let cursor = 0;
-
-      stillBefore.forEach((scene, i) => {
-        const start = cursor / totalUnits;
-        const end = (cursor + 1) / totalUnits;
-        scheduleStillScene(tl, pin, scene, start, end, fadeUnit, i === 0, false);
-        cursor += 1;
-      });
-
-      if (framesEnabled) {
-        filmFrameScenes.forEach((scene) => {
-          const layer = pin.querySelector<HTMLElement>(`[data-film-scene="${scene.id}"]`);
-          const caption = pin.querySelector<HTMLElement>(
-            `[data-film-caption="${scene.id}"]`,
-          );
-          if (layer) gsap.set(layer, { autoAlpha: 0 });
-          if (caption) gsap.set(caption, { y: 28, autoAlpha: 0 });
-        });
-        cursor += frameUnits;
-      } else {
-        filmFrameScenes.forEach((scene) => {
-          const start = cursor / totalUnits;
-          const end = (cursor + 1) / totalUnits;
-          scheduleStillScene(tl, pin, scene, start, end, fadeUnit, false, false);
-          cursor += 1;
-        });
-      }
-
-      stillAfter.forEach((scene, i) => {
-        const start = cursor / totalUnits;
-        const end = (cursor + 1) / totalUnits;
-        scheduleStillScene(
-          tl,
-          pin,
-          scene,
-          start,
-          end,
-          fadeUnit,
-          false,
-          i === stillAfter.length - 1,
-        );
-        cursor += 1;
-      });
-    }, pin);
-
-    requestAnimationFrame(() => ScrollTrigger.refresh());
-
-    return () => ctx.revert();
-  }, [reduced, totalUnits, frameUnits, framesEnabled, stillBefore, stillAfter]);
+  // Pin must NOT live inside gsap.context(pin) — that kills ScrollTrigger pin.
+  useFilmScroll({
+    pinRef,
+    trackRef,
+    reduced,
+    framesEnabled,
+    frameUnits,
+    totalUnits,
+    stillBefore,
+    stillAfter,
+    onProgress,
+  });
 
   useEffect(() => {
     if (reduced || !framesEnabled) return;

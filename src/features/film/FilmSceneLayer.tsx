@@ -17,7 +17,7 @@ export function FilmSceneLayer({
 }: FilmSceneLayerProps) {
   return (
     <div
-      className={`absolute inset-0 z-[1]${captionOnly ? "pointer-events-none" : ""}`}
+      className="pointer-events-none absolute inset-0 z-[1]"
       data-film-scene={scene.id}
       aria-hidden="true"
     >
@@ -56,8 +56,12 @@ export function FilmSceneLayer({
         </>
       ) : null}
 
+      {/*
+        pointer-events-none + sin overflow-y-auto: si el caption es scrollable,
+        la rueda se queda atrapada y el scroll de página “a veces no responde”.
+      */}
       <div
-        className="section-pad pointer-events-auto absolute inset-x-0 z-10 mx-auto max-w-4xl overflow-y-auto overscroll-contain"
+        className="section-pad absolute inset-x-0 z-10 mx-auto max-w-4xl"
         style={{
           bottom:
             "calc(var(--letterbox) + var(--film-chrome-h) + var(--safe-bottom) + 0.5rem)",
@@ -65,7 +69,6 @@ export function FilmSceneLayer({
             "calc(100svh - var(--letterbox) * 2 - var(--film-chrome-h) - var(--safe-bottom) - 1.5rem)",
         }}
         data-film-caption={scene.id}
-        data-lenis-prevent
       >
         <p className="text-glow mb-1.5 text-[0.65rem] font-medium tracking-[0.24em] uppercase sm:mb-2 sm:text-xs">
           {scene.chapter}

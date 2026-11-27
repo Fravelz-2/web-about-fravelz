@@ -60,25 +60,9 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    /* auto: smooth + ScrollTrigger scrub pelea y el scroll a veces “no responde” */
+    scroll-behavior: auto;
     color-scheme: dark;
-  }
-
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
-
-  .lenis.lenis-stopped {
-    overflow: hidden;
   }
 
   body {
@@ -183,10 +167,16 @@
       inset 0 calc(var(--letterbox) * -1) 0 0 #000;
   }
 
-  /* Initial state in CSS so React re-renders don't wipe GSAP autoAlpha */
+  /* Initial state in CSS so React re-renders don't wipe GSAP autoAlpha.
+     First chapter (title) stays visible until GSAP takes over. */
   [data-film-scene] {
     opacity: 0;
     visibility: hidden;
+  }
+
+  [data-film-scene="title"] {
+    opacity: 1;
+    visibility: visible;
   }
 
   [data-film-frames] {

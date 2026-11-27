@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { animate } from "animejs";
@@ -8,12 +8,7 @@ import { animate } from "animejs";
 gsap.registerPlugin(ScrollTrigger);
 
 export function ScrollChoreography() {
-  const ran = useRef(false);
-
   useEffect(() => {
-    if (ran.current) return;
-    ran.current = true;
-
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       document
@@ -36,10 +31,19 @@ export function ScrollChoreography() {
             y: 0,
             duration: 1.15,
             ease: "power3.out",
+            immediateRender: true,
             scrollTrigger: {
               trigger: el,
-              start: "top 85%",
+              start: "top 88%",
+              end: "top 55%",
               toggleActions: "play none none none",
+              once: true,
+              // If already in view on load (or Lenis hasn't settled), show immediately.
+              onRefresh(self) {
+                if (self.progress > 0 || self.isActive) {
+                  self.animation?.progress(1);
+                }
+              },
             },
           },
         );
@@ -70,14 +74,33 @@ export function ScrollChoreography() {
             duration: 0.85,
             stagger: 0.1,
             ease: "power2.out",
+            immediateRender: true,
             scrollTrigger: {
               trigger: root,
-              start: "top 80%",
+              start: "top 85%",
+              once: true,
+              onRefresh(self) {
+                if (self.progress > 0 || self.isActive) {
+                  self.animation?.progress(1);
+                }
+              },
             },
           },
         );
       });
+
+      // Fallback: anything still hidden after layout + Lenis settle becomes visible.
+      gsap.delayedCall(1.6, () => {
+        document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
+          const opacity = Number.parseFloat(getComputedStyle(el).opacity || "0");
+          if (opacity < 0.05) {
+            gsap.to(el, { autoAlpha: 1, y: 0, duration: 0.45, overwrite: "auto" });
+          }
+        });
+      });
     });
+
+    requestAnimationFrame(() => ScrollTrigger.refresh());
 
     // Anime.js micro reveals for hover letter-spacing breath on titles
     const breathTitles = document.querySelectorAll<HTMLElement>("[data-breath]");

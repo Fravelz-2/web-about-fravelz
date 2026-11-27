@@ -1,5 +1,9 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import type { MakerChapter } from "@/content/site";
 import { TextHighlight } from "@/components/motion/TextHighlight";
+import { attachWheelPassthrough } from "@/lib/wheel-passthrough";
 
 export type MakerOrbitAction = {
   id: "ver-mas" | "ver-menos";
@@ -20,6 +24,13 @@ type MakerOrbitCardProps = {
 export function MakerOrbitCard(props: MakerOrbitCardProps) {
   const { index } = props;
   const id = props.kind === "chapter" ? props.chapter.id : props.action.id;
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    return attachWheelPassthrough(el);
+  }, []);
 
   return (
     <article
@@ -29,15 +40,18 @@ export function MakerOrbitCard(props: MakerOrbitCardProps) {
       className="absolute top-1/2 left-1/2 w-[min(88vw,20rem)] will-change-transform [transform-style:preserve-3d] md:w-[min(92vw,36rem)]"
     >
       <div
-        className="border-paper/12 relative overflow-y-auto overscroll-contain rounded-2xl border bg-[linear-gradient(165deg,color-mix(in_oklab,var(--ink-soft)_92%,var(--glow)_8%),color-mix(in_oklab,var(--ink)_96%,transparent))] px-5 py-5 shadow-[0_24px_80px_-20px_rgba(0,0,0,0.65),inset_0_1px_0_color-mix(in_oklab,var(--paper)_10%,transparent)] sm:py-6 md:px-8 md:py-8"
+        ref={scrollRef}
+        className="border-paper/12 relative overflow-y-auto overscroll-y-contain rounded-2xl border bg-[color-mix(in_oklab,var(--ink)_94%,var(--glow)_6%)] px-5 py-5 shadow-[0_24px_80px_-20px_rgba(0,0,0,0.65),inset_0_1px_0_color-mix(in_oklab,var(--paper)_10%,transparent)] sm:py-6 md:px-8 md:py-8"
         style={{
           maxHeight: "calc(100svh - var(--maker-chrome-h) - var(--safe-bottom) - 3.5rem)",
+          // Fondo opaco: evita que el texto de otra card “se cuele” detrás
+          backgroundImage:
+            "linear-gradient(165deg, color-mix(in oklab, var(--ink-soft) 96%, var(--glow) 4%), var(--ink) 100%)",
         }}
-        data-lenis-prevent
       >
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(ellipse_at_20%_0%,color-mix(in_oklab,var(--glow)_18%,transparent),transparent_55%)]"
+          className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(ellipse_at_20%_0%,color-mix(in_oklab,var(--glow)_14%,transparent),transparent_55%)]"
         />
 
         {props.kind === "chapter" ? (

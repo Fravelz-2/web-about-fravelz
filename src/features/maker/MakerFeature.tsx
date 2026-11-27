@@ -23,10 +23,10 @@ function applyOrbit(cards: HTMLElement[], progress: number) {
 
   const activeFloat = n <= 1 ? 0 : progress * (n - 1);
   const narrow = window.matchMedia("(max-width: 768px)").matches;
-  const radius = narrow ? 140 : 520;
-  const yStep = narrow ? 78 : 168;
-  const angleStep = narrow ? 42 : 62;
-  const zDepth = narrow ? 140 : 360;
+  const radius = narrow ? 120 : 480;
+  const yStep = narrow ? 90 : 190;
+  const angleStep = narrow ? 48 : 68;
+  const zDepth = narrow ? 160 : 400;
 
   cards.forEach((el, i) => {
     const dist = i - activeFloat;
@@ -37,9 +37,11 @@ function applyOrbit(cards: HTMLElement[], progress: number) {
     const x = Math.sin(rad) * radius;
     const y = dist * yStep;
     const z = Math.cos(rad) * zDepth - zDepth;
-    const scale = gsap.utils.clamp(0.55, 1, 1 - abs * 0.22);
-    const autoAlpha = gsap.utils.clamp(0, 1, 1.15 - abs * 0.72);
-    const focus = gsap.utils.clamp(0, 1, 1 - abs * 1.35);
+    const scale = gsap.utils.clamp(0.5, 1, 1 - abs * 0.28);
+    // Fade agresivo: solo la card activa (y un poco la vecina) se ven
+    const autoAlpha = abs < 0.55 ? 1 : abs < 1.05 ? gsap.utils.clamp(0, 0.35, 1.05 - abs) : 0;
+    const focus = gsap.utils.clamp(0, 1, 1 - abs * 1.5);
+    const isActive = abs < 0.45;
 
     gsap.set(el, {
       xPercent: -50,
@@ -50,11 +52,12 @@ function applyOrbit(cards: HTMLElement[], progress: number) {
       rotateY: angleDeg * 0.92,
       scale,
       autoAlpha,
-      zIndex: Math.round(40 - abs * 12),
+      zIndex: isActive ? 50 : Math.round(20 - abs * 10),
       force3D: true,
     });
 
-    el.style.pointerEvents = abs < 0.45 ? "auto" : "none";
+    el.style.pointerEvents = isActive ? "auto" : "none";
+    el.setAttribute("aria-hidden", isActive ? "false" : "true");
 
     el.querySelectorAll<HTMLElement>("[data-orbit-focus]").forEach((node) => {
       gsap.set(node, {
@@ -181,10 +184,12 @@ export function MakerFeature() {
         trigger: track,
         start: "top top",
         end: "bottom bottom",
-        scrub: true,
+        scrub: 0.35,
         pin: pin,
-        anticipatePin: 1,
+        pinSpacing: true,
+        anticipatePin: 0,
         invalidateOnRefresh: true,
+        fastScrollEnd: true,
         onUpdate: (self) => {
           latestProgress = self.progress;
           setProgress(self.progress);
@@ -192,7 +197,6 @@ export function MakerFeature() {
           setActiveIndex((prev) => (prev === idx ? prev : idx));
         },
       });
-
       if (startProgress > 0) {
         const scrollable = st.end - st.start;
         window.scrollTo({ top: st.start + scrollable * startProgress });

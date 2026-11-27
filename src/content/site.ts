@@ -142,11 +142,11 @@ export const plans = {
 export const connect = {
   id: "conectar",
   title: "Conectar",
-  lead: "Si algo de esta historia resuena, escríbeme. Si buscas la cara profesional — proyectos web, stack y certificaciones — está en el portafolio.",
+  lead: "Si algo de esta historia resuena, escríbeme. Si buscas la cara profesional — proyectos web, stack y certificaciones — está en el portafolio de código.",
   emailLabel: "Correo",
   githubLabel: "GitHub",
   portfolioLabel: "Portafolio profesional",
-  portfolioHint: "fravelz.vercel.app — Fravelz como desarrollador",
+  portfolioHint: "fravelz.vercel.app — Fravelz como desarrollador (WEB-Fravelz)",
   closing: "Gracias por llegar hasta aquí. Cuídate.",
 } as const;
 

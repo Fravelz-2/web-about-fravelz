@@ -8,9 +8,9 @@
   <img src="public/images/image-hero.png" alt="Imagen de apertura de la pieza personal" width="100%">
 </p>
 
-<p align="center">Pieza personal de scroll. Memoria cerrada, no el portafolio.</p>
+<p align="center">Una sola web personal: película de scroll, maker, vida, fases y contacto.</p>
 
-Sitio privado en [about-fravelz.vercel.app](https://about-fravelz.vercel.app), con CI y pruebas de navegador. No sustituye el portafolio.
+Sitio en [about-fravelz.vercel.app](https://about-fravelz.vercel.app). Absorbe lo que antes era `fravelz-tanstack-web` (identidad, valores, mundos, hobbies y 9 fases).
 
 <p align="center">
   <a href="https://github.com/FraVelz/web-about-fravelz/actions/workflows/ci.yml"><img src="https://github.com/FraVelz/web-about-fravelz/actions/workflows/ci.yml/badge.svg" alt="Estado de CI"></a>
@@ -28,16 +28,19 @@ Sitio privado en [about-fravelz.vercel.app](https://about-fravelz.vercel.app), c
 
 ## Características
 
-- Una pieza de scroll, de memoria personal.
+- Película interactiva de scroll (historia íntima).
+- Proyectos maker.
+- Bloque de vida: valores, hitos, mundos, hobbies y las 9 fases.
 - CI en `ci.yml` y `pnpm test:e2e`.
-- Cerrada. El portafolio es otro sitio.
 
 > [!NOTE]
-> Es memoria personal publicada en privado. No es la página que presenta el trabajo.
+> El portafolio de código / trabajo público sigue siendo otro sitio (`WEB-Fravelz`). Esta es la pieza personal unificada.
 
 ## Tecnologías
 
 - **Next.js y React** — la pieza.
+- **GSAP + Lenis** — scroll y revelados.
+- **Iconify** — iconos (mismo estilo de IDs que icons0).
 - **pnpm** — `pnpm dev` y `pnpm test:e2e`.
 
 ## Inicio rápido
@@ -47,22 +50,13 @@ pnpm install
 pnpm dev
 ```
 
-> [!IMPORTANT]
-> No hay `pnpm test` de unidad. La prueba de navegador es `pnpm test:e2e`.
-
 ## Uso
 
 `pnpm dev` recorre la pieza en local. `pnpm ci` es el chequeo que agrupa el repo.
 
-> [!TIP]
-> Si alguien pide el portafolio, no enlaces este sitio. Enlaza la pieza que sí es el portafolio.
-
 ## Contribuir
 
-> [!CAUTION]
-> Está cerrado como memoria. Seguir puliéndolo no lo convierte en portafolio.
-
-Repositorio de [FraVelz](https://github.com/FraVelz). El repositorio es privado.
+Repositorio de [FraVelz](https://github.com/FraVelz).
 
 ## Licencia
 

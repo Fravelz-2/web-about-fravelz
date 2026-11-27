@@ -218,5 +218,7 @@ export function cueForFrame(
 export const navItems = [
   { id: "pelicula", label: "Película" },
   { id: "proyectos", label: "Proyectos" },
+  { id: "vida", label: "Vida" },
+  { id: "fases", label: "Fases" },
   { id: "conectar", label: "Conectar" },
 ] as const;

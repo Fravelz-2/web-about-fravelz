@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { navItems } from "@/content/film";
 import { cn } from "@/lib/cn";
@@ -51,13 +52,10 @@ export function SiteHeader() {
     const html = document.documentElement;
     const prevOverflow = html.style.overflow;
     html.style.overflow = "hidden";
-    html.classList.add("lenis-stopped");
     return () => {
       html.style.overflow = prevOverflow;
-      html.classList.remove("lenis-stopped");
     };
   }, [open]);
-
   const onNavKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
     const links = Array.from(
       e.currentTarget.querySelectorAll<HTMLAnchorElement>("a[href^='#']"),
@@ -87,8 +85,16 @@ export function SiteHeader() {
       <div className="section-pad mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4">
         <a
           href="#pelicula"
-          className="font-display text-paper hover:text-glow text-lg tracking-tight transition-colors"
+          className="font-display text-paper hover:text-glow inline-flex items-center gap-2.5 text-lg tracking-tight transition-colors"
         >
+          <Image
+            src="/logo.png"
+            alt=""
+            width={28}
+            height={28}
+            className="size-7 rounded-md"
+            priority
+          />
           Fravelz
         </a>
 

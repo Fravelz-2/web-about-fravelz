@@ -8,9 +8,9 @@
   <img src="public/images/image-hero.png" alt="Imagen de apertura de la pieza personal" width="100%">
 </p>
 
-<p align="center">Una sola web personal: película de scroll, maker, vida, fases y contacto.</p>
+<p align="center">Una sola web personal: vida (película de scroll), proyectos, valores, fases y contacto.</p>
 
-Sitio en [about-fravelz.vercel.app](https://about-fravelz.vercel.app). Absorbe lo que antes era `fravelz-tanstack-web` (identidad, valores, mundos, hobbies y 9 fases).
+Sitio en [about-fravelz.vercel.app](https://about-fravelz.vercel.app). Absorbe lo que antes eran `fravelz-tanstack-web` (identidad, valores, mundos, hobbies y 9 fases) y `WEB-Time` (cuadrícula de vida y herramientas de tiempo).
 
 <p align="center">
   <a href="https://github.com/FraVelz/web-about-fravelz/actions/workflows/ci.yml"><img src="https://github.com/FraVelz/web-about-fravelz/actions/workflows/ci.yml/badge.svg" alt="Estado de CI"></a>
@@ -28,9 +28,11 @@ Sitio en [about-fravelz.vercel.app](https://about-fravelz.vercel.app). Absorbe l
 
 ## Características
 
-- Película interactiva de scroll (historia íntima).
-- Proyectos maker.
-- Bloque de vida: valores, hitos, mundos, hobbies y las 9 fases.
+- Vida: película interactiva de scroll (historia íntima).
+- Proyectos: mis webs y perfiles (portafolio web, portafolio 3D, FV y perfil de GitHub).
+- Valores: valores, hitos, mundos y hobbies. La home incluye tu vida en semanas y las 9 fases.
+- `/`: inicio con las herramientas (fases de vida con cuenta regresiva, Pomodoro, temporizadores y hora mundial; antes `WEB-Time`) y `/herramientas/*` para cada una.
+- Páginas del menú, cada una en su ruta: `/proyectos`, `/valores`, `/conectar` y `/vida` (la película de scroll; `/perfil` y `/pelicula` redirigen a `/vida`). Las 9 fases viven en la home `/`, entre la imagen y la cuenta regresiva de cada fase.
 - CI en `ci.yml` y `pnpm test:e2e`.
 
 > [!NOTE]
@@ -41,14 +43,19 @@ Sitio en [about-fravelz.vercel.app](https://about-fravelz.vercel.app). Absorbe l
 - **Next.js y React** — la pieza.
 - **GSAP + Lenis** — scroll y revelados.
 - **Iconify** — iconos (mismo estilo de IDs que icons0).
+- **Firebase (solo lectura)** — la señal de vida de la cuadrícula (`proofOfLife/fravelz`).
 - **pnpm** — `pnpm dev` y `pnpm test:e2e`.
 
 ## Inicio rápido
 
 ```bash
+cp .env.example .env.local
 pnpm install
 pnpm dev
 ```
+
+> [!NOTE]
+> Las cuatro claves `NEXT_PUBLIC_FIREBASE_*` solo hacen falta para leer la señal de vida. Sin ellas la cuadrícula se dibuja igual y muestra «Aún no hay señal». Esa señal la escribe Jarvis con `/vivo`; esta web solo la lee.
 
 ## Uso
 

@@ -3,15 +3,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { maker, type MakerChapter } from "@/content/site";
-import { TextHighlight } from "@/components/motion/TextHighlight";
+import { maker, type MakerChapter } from "@/content/projects";
+import { ProfileCard } from "@/features/projects/ProfileCard";
 import { MakerChrome } from "./MakerChrome";
 import { MakerOrbitCard, type MakerOrbitAction } from "./MakerOrbitCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const SCROLL_VH_PER_CHAPTER = 110;
-const INITIAL_VISIBLE = 3;
+const INITIAL_VISIBLE = 4;
 
 type OrbitItem =
   | { kind: "chapter"; chapter: MakerChapter }
@@ -235,7 +235,7 @@ export function MakerFeature() {
         <div className="mx-auto max-w-7xl">
           <header className="mb-12 max-w-3xl md:mb-16">
             <p className="text-glow mb-3 text-xs font-medium tracking-[0.22em] uppercase">
-              Créditos · universo
+              {maker.eyebrow}
             </p>
             <h2 className="font-display text-paper text-4xl leading-[1.1] tracking-tight text-balance md:text-5xl lg:text-6xl">
               {maker.title}
@@ -245,40 +245,13 @@ export function MakerFeature() {
             </p>
           </header>
 
-          <div className="flex flex-col gap-20 md:gap-28">
+          <div className="grid gap-6 md:grid-cols-2">
             {reducedChapters.map((chapter) => (
-              <article
-                key={chapter.id}
-                id={chapter.id}
-                className="border-paper/12 grid gap-8 rounded-2xl border bg-[linear-gradient(165deg,color-mix(in_oklab,var(--ink-soft)_92%,var(--glow)_8%),color-mix(in_oklab,var(--ink)_96%,transparent))] p-6 pt-8 md:p-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14"
-              >
-                <div>
-                  <p className="text-glow text-xs tracking-[0.22em] uppercase">
-                    {chapter.tag}
-                  </p>
-                  <h3 className="font-display text-paper mt-3 text-3xl md:text-4xl">
-                    {chapter.title}
-                  </h3>
-                  <p className="text-paper-muted mt-4 text-pretty">{chapter.summary}</p>
-                  {chapter.highlight ? (
-                    <p className="text-paper mt-6 text-lg">
-                      <TextHighlight>{chapter.highlight}</TextHighlight>
-                    </p>
-                  ) : null}
-                </div>
-                <ul className="space-y-5">
-                  {chapter.details.map((detail) => (
-                    <li
-                      key={detail}
-                      className="text-paper-muted before:bg-ember/70 relative pl-5 text-pretty before:absolute before:top-2.5 before:left-0 before:h-1.5 before:w-1.5 before:rounded-full before:content-['']"
-                    >
-                      {detail}
-                    </li>
-                  ))}
-                </ul>
-              </article>
+              <ProfileCard key={chapter.id} profile={chapter} />
             ))}
+          </div>
 
+          <div className="mt-6 flex flex-col gap-6">
             {hasMore ? (
               <article className="border-paper/12 rounded-2xl border bg-[linear-gradient(165deg,color-mix(in_oklab,var(--ink-soft)_92%,var(--glow)_8%),color-mix(in_oklab,var(--ink)_96%,transparent))] p-6 md:p-8">
                 <p className="text-glow text-xs tracking-[0.22em] uppercase">
@@ -311,7 +284,7 @@ export function MakerFeature() {
       <div className="section-pad mx-auto max-w-7xl scroll-mt-[calc(var(--header-height)+1rem)] pt-24 pb-10 md:pt-32 md:pb-12">
         <header className="max-w-3xl" data-reveal>
           <p className="text-glow mb-3 text-xs font-medium tracking-[0.22em] uppercase">
-            Créditos · universo
+            {maker.eyebrow}
           </p>
           <h2 className="font-display text-paper text-4xl leading-[1.1] tracking-tight text-balance md:text-5xl lg:text-6xl">
             {maker.title}

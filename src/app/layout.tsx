@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     "memoria personal",
     "Bogotá",
     "Jarvis",
-    "maker",
+    "proyectos web",
   ],
   alternates: {
     canonical: "/",

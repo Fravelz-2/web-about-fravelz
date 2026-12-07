@@ -37,7 +37,7 @@ export const timeline: TimelineEvent[] = [
     age: '18',
     title: 'Inicio de la Fase 1',
     description:
-      'El plan de 9 fases se activa. Fase 1: Estabilidad e Independencia. Crear canal YouTube faceless y conseguir independencia económica.',
+      'El plan de 9 fases se activa. Fase 1: Independencia. Crear canal YouTube faceless y conseguir independencia económica.',
     category: 'phase',
     icon: 'lucide:rocket',
   },
@@ -55,7 +55,7 @@ export const timeline: TimelineEvent[] = [
     id: 'phase2',
     year: '2028-2030',
     age: '20-22',
-    title: 'Fase 2: Formación Personal',
+    title: 'Fase 2: Habilidades blandas',
     description:
       'Idiomas, cuerpo, mente, oficio. Película de Minecraft terminada. Piso de persona antes de mostrar la cara.',
     category: 'future',
@@ -65,9 +65,9 @@ export const timeline: TimelineEvent[] = [
     id: 'phase3',
     year: '2031-2032',
     age: '23-24',
-    title: 'Fase 3: Mostrar la Cara',
+    title: 'Fase 3: Fama y redes',
     description:
-      'Por primera vez, cara al mundo. Fama, poder real como persona. Stream, Ayudando-Ando en cámara. Comprar apartamento propio.',
+      'Por primera vez, cara al mundo: redes, stream y Ayudando-Ando en cámara. Empieza al capacitarme para crear empresas. La vivienda propia no es esta fase.',
     category: 'future',
     icon: 'lucide:drama',
   },
@@ -75,9 +75,9 @@ export const timeline: TimelineEvent[] = [
     id: 'phase4',
     year: '2033-2036',
     age: '25-28',
-    title: 'Fase 4: Poder y Conocimiento',
+    title: 'Fase 4: Dinero y patrimonio',
     description:
-      'Millonario acomodado. Historia mundial, todos los países, geopolítica, formación de estadista. Preparación para las fases 5-9.',
+      'Poder económico real: empresas, dinero y vivienda propia como patrimonio. Historia mundial, países y preparación política para la fase 5.',
     category: 'future',
     icon: 'lucide:globe-2',
   },
@@ -85,9 +85,9 @@ export const timeline: TimelineEvent[] = [
     id: 'phase5',
     year: '2038',
     age: '30',
-    title: 'Fase 5: Presidencia',
+    title: 'Fase 5: Política',
     description:
-      '7 agosto 2038. Posesión como presidente de Colombia (si el plan funciona). Edad mínima legal cumplida el 19 mayo 2038.',
+      'Entrar a la política de forma directa. 7 agosto 2038: posesión como presidente de Colombia (si el plan funciona). Edad mínima legal cumplida el 19 mayo 2038.',
     category: 'future',
     icon: 'lucide:landmark',
   },
@@ -97,7 +97,7 @@ export const timeline: TimelineEvent[] = [
     age: '30-38+',
     title: 'Fases 6-9: El Viaje Continúa',
     description:
-      'Presidencia en ejercicio → Liderazgo mundial (ONU) → Cambio global por sectores → Retiro. 20 años de plan.',
+      'Presidencia en ejercicio → Cargo mundial (ONU) → Cambio por sectores → Descanso. 20 años de plan.',
     category: 'future',
     icon: 'lucide:globe',
   },

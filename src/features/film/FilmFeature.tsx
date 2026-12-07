@@ -134,7 +134,7 @@ export function FilmFeature() {
     return (
       <section
         id={filmMeta.id}
-        aria-label="Película — historia personal"
+        aria-label="Vida — historia personal"
         className="section-pad bg-ink py-24"
       >
         <div className="mx-auto max-w-3xl space-y-16">
@@ -182,7 +182,7 @@ export function FilmFeature() {
   }
 
   return (
-    <section id={filmMeta.id} aria-label="Película — historia personal">
+    <section id={filmMeta.id} aria-label="Vida — historia personal">
       <div
         ref={trackRef}
         className="relative"

@@ -30,7 +30,7 @@ export function FilmChrome({ progress }: FilmChromeProps) {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(progress * 100)}
-          aria-label="Progreso de la película"
+          aria-label="Progreso de la historia"
         >
           <div
             className="from-glow-deep to-ice h-full origin-left bg-linear-to-r"

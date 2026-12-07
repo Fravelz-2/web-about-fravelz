@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { MakerChapter } from "@/content/site";
-import { TextHighlight } from "@/components/motion/TextHighlight";
+import type { MakerChapter } from "@/content/projects";
+import {
+  ProfileImage,
+  ProfileLinks,
+  ProfileStack,
+} from "@/features/projects/ProfileCard";
 import { attachWheelPassthrough } from "@/lib/wheel-passthrough";
 
 export type MakerOrbitAction = {
@@ -67,41 +71,32 @@ export function MakerOrbitCard(props: MakerOrbitCardProps) {
 function ChapterBody({ chapter, index }: { chapter: MakerChapter; index: number }) {
   return (
     <div className="relative">
-      <p className="text-glow text-xs tracking-[0.22em] uppercase">
+      <ProfileImage
+        profile={chapter}
+        className="aspect-video max-h-32 rounded-xl sm:max-h-44 md:max-h-56"
+        sizes="(min-width: 768px) 560px, 90vw"
+      />
+      <p className="text-glow mt-4 text-xs tracking-[0.22em] uppercase sm:mt-5">
         {String(index + 1).padStart(2, "0")} · {chapter.tag}
       </p>
       <h3
         data-breath
-        className="font-display text-paper mt-2 text-2xl sm:mt-3 sm:text-3xl md:text-4xl lg:text-5xl"
+        className="font-display text-paper mt-2 text-2xl sm:text-3xl md:text-4xl"
       >
         {chapter.title}
       </h3>
-      <p className="text-paper-muted mt-3 text-sm text-pretty sm:mt-4 sm:text-base md:text-lg">
+      <p className="text-mist mt-1 font-mono text-xs">{chapter.repo}</p>
+      <p className="text-paper-muted mt-3 text-sm text-pretty sm:text-base">
         {chapter.summary}
       </p>
 
-      {chapter.highlight ? (
-        <p
-          className="text-paper mt-4 text-sm sm:mt-5 sm:text-base md:text-lg"
-          data-orbit-focus
-        >
-          <TextHighlight>{chapter.highlight}</TextHighlight>
-        </p>
-      ) : null}
-
-      <ul
-        className="border-paper/10 mt-5 space-y-2.5 border-t pt-4 sm:mt-6 sm:space-y-3 sm:pt-5"
+      <div
+        className="border-paper/10 mt-5 space-y-4 border-t pt-4 sm:pt-5"
         data-orbit-focus
       >
-        {chapter.details.map((detail) => (
-          <li
-            key={detail}
-            className="text-paper-muted before:bg-ember/70 relative pl-5 text-sm text-pretty before:absolute before:top-2 before:left-0 before:h-1.5 before:w-1.5 before:rounded-full before:content-[''] md:text-base"
-          >
-            {detail}
-          </li>
-        ))}
-      </ul>
+        <ProfileStack stack={chapter.stack} />
+        <ProfileLinks profile={chapter} />
+      </div>
     </div>
   );
 }

@@ -58,6 +58,19 @@
   --font-mono: var(--font-mono);
 }
 
+/* Herramientas (ex WEB-Time): mismos nombres de token, paleta de about. */
+@theme static {
+  --color-bg: var(--ink);
+  --color-surface: var(--ink-soft);
+  --color-surface-hover: color-mix(in oklab, var(--ink-soft) 85%, var(--paper));
+  --color-border: color-mix(in oklab, var(--paper) 14%, transparent);
+  --color-text: var(--paper);
+  --color-muted: var(--paper-muted);
+  --color-accent: var(--glow);
+  --color-accent-soft: color-mix(in oklab, var(--glow) 15%, transparent);
+  --color-success: #34d399;
+}
+
 @layer base {
   html {
     /* auto: smooth + ScrollTrigger scrub pelea y el scroll a veces “no responde” */

@@ -1,3 +1,13 @@
+import { maker } from '@/content/projects';
+import { worlds } from '@/content/life/worlds';
+import { lifePhases } from '@/content/life/phases';
+import {
+  FIRST_COMPUTER_AGE,
+  getAge,
+  getCurrentPhase,
+  getPlanYears,
+} from '@/lib/lifeNow';
+
 // Información personal real de Fravelz
 // Basado en notas personales de ~/Documentos/personal/Notas-Personales-Markdown
 
@@ -30,81 +40,91 @@ export interface PersonalInfo {
   };
 }
 
-export const personalInfo: PersonalInfo = {
-  name: 'Francisco Vélez',
-  alias: 'Fravelz',
-  birthDate: '2008-05-19',
-  age: 18,
-  location: 'Bogotá, Colombia',
-  currentPhase: 1,
-  totalPhases: 9,
+/**
+ * Datos que cambian con el tiempo (edad, fase actual, conteos): se calculan
+ * al renderizar, no se escriben a mano.
+ */
+export function getPersonalInfo(now: Date = new Date()): PersonalInfo {
+  const age = getAge(now);
+  const phase = getCurrentPhase(now);
+  const goal = phase.goal.charAt(0).toLowerCase() + phase.goal.slice(1);
 
-  bio: {
-    short: '18 años. Creador. Planificador. Constructor de futuros.',
-    long: `Tengo 18 años y estoy construyendo una vida que valga la pena contar. 
+  return {
+    name: 'Francisco Vélez',
+    alias: 'Fravelz',
+    birthDate: '2008-05-19',
+    age,
+    location: 'Bogotá, Colombia',
+    currentPhase: phase.id,
+    totalPhases: lifePhases.length,
+
+    bio: {
+      short: `${age} años. Creador. Planificador. Constructor de futuros.`,
+      long: `Tengo ${age} años y estoy construyendo una vida que valga la pena contar. 
     
 No soy solo un programador. Creo contenido sin mostrar mi cara en YouTube, construyo mundos en Minecraft, animo en Blender, diseño en Krita y produzco música. Programar es una herramienta que me permite crear lo que imagino, no mi identidad.
 
-Vivo con un plan de vida dividido en 9 fases, desde conseguir independencia hasta aspiraciones de liderazgo global. Suena ambicioso, suena loco. Pero es mi plan y lo voy a intentar.
+Vivo con un plan de vida dividido en ${lifePhases.length} fases, desde conseguir independencia hasta aspiraciones de liderazgo global. Suena ambicioso, suena loco. Pero es mi plan y lo voy a intentar.
 
-Ahora mismo estoy en la Fase 1: conseguir un lugar cómodo de arriendo y construir un canal de YouTube que me permita vivir de crear contenido. Sin mostrar la cara. Con oficio visual.`,
-    quote:
-      'Fravelz quiere que el mundo lo nombre leyenda. Nadie se gira. Al final alguien lo mira, y él deja de posar.',
-  },
+Ahora mismo estoy en la Fase ${phase.id} (${phase.name}): ${goal}.`,
+      quote:
+        'Fravelz quiere que el mundo lo nombre leyenda. Nadie se gira. Al final alguien lo mira, y él deja de posar.',
+    },
 
-  contact: {
-    email: 'fravelz@proton.me',
-    youtube: '@fravelz-games',
-    github: 'FraVelz',
-  },
+    contact: {
+      email: 'fravelz@proton.me',
+      youtube: '@fravelz-games',
+      github: 'FraVelz',
+    },
 
-  currentFocus: {
-    title: 'Fase 1: Estabilidad e Independencia',
-    description: 'Conseguir un lugar cómodo de arriendo y el ingreso para sostenerlo.',
-    goal: 'Ingreso estable ≥4-5.5M COP/mes · Lugar de arriendo 2-3M COP/mes',
-    timeline: '2026-2027 · 18-19 años',
-  },
-};
+    currentFocus: {
+      title: `Fase ${phase.id}: ${phase.name}`,
+      description: phase.description,
+      goal: phase.goal,
+      timeline: `${phase.years} · ${phase.age} años`,
+    },
+  };
+}
 
 // Estadísticas personales (diferentes a las técnicas)
-export const personalStats = [
-  {
-    label: 'Edad',
-    value: '18',
-    suffix: 'años',
-    icon: 'lucide:cake',
-  },
-  {
-    label: 'Fase Actual',
-    value: '1',
-    suffix: 'de 9',
-    icon: 'lucide:target',
-  },
-  {
-    label: 'Años de Plan',
-    value: '20',
-    suffix: 'años',
-    icon: 'lucide:calendar',
-  },
-  {
-    label: 'Proyectos Activos',
-    value: '5',
-    suffix: '',
-    icon: 'lucide:rocket',
-  },
-  {
-    label: 'Horas de Estudio',
-    value: '1000',
-    suffix: '+',
-    icon: 'lucide:book-open',
-  },
-  {
-    label: 'Construcciones Minecraft',
-    value: '5',
-    suffix: 'épicas',
-    icon: 'lucide:gamepad-2',
-  },
-];
+export function getPersonalStats(now: Date = new Date()) {
+  const age = getAge(now);
+  const phase = getCurrentPhase(now);
+
+  return [
+    { label: 'Edad', value: String(age), suffix: 'años', icon: 'lucide:cake' },
+    {
+      label: 'Fase actual',
+      value: String(phase.id),
+      suffix: `de ${lifePhases.length}`,
+      icon: 'lucide:target',
+    },
+    {
+      label: 'Años de plan',
+      value: String(getPlanYears()),
+      suffix: 'años',
+      icon: 'lucide:calendar',
+    },
+    {
+      label: 'Webs y perfiles',
+      value: String(maker.chapters.length),
+      suffix: '',
+      icon: 'lucide:globe',
+    },
+    {
+      label: 'Con computador',
+      value: String(Math.max(0, age - FIRST_COMPUTER_AGE)),
+      suffix: 'años',
+      icon: 'lucide:monitor',
+    },
+    {
+      label: 'Mundos creativos',
+      value: String(worlds.length),
+      suffix: '',
+      icon: 'lucide:gamepad-2',
+    },
+  ];
+}
 
 // Valores y principios
 export const values = [
@@ -157,8 +177,8 @@ export const achievements = [
   {
     id: 'age18',
     year: '2026',
-    title: '18 años y un plan de 20 años',
-    description: 'Mayoría de edad con las 9 fases de vida mapeadas hasta 2046+',
+    title: 'Mayoría de edad y un plan de 20 años',
+    description: 'Las 9 fases de vida mapeadas hasta 2046+',
     icon: 'lucide:target',
     status: 'completed',
   },
@@ -174,7 +194,7 @@ export const achievements = [
     id: 'fravelz-world',
     year: '2024-2026',
     title: 'Fravelz World en Minecraft',
-    description: '5+ construcciones épicas: Ciudadela, Wayne Manor, Nether Fort, Hub',
+    description: 'Construcciones épicas: Ciudadela, Wayne Manor, Nether Fort, Hub',
     icon: 'lucide:castle',
     status: 'completed',
   },
@@ -189,7 +209,7 @@ export const achievements = [
   {
     id: 'web-personal',
     year: '2026',
-    title: 'Web Personal con TanStack',
+    title: 'Web personal',
     description: 'Esta web. Mi historia contada sin poses ni mentiras.',
     icon: 'lucide:globe',
     status: 'in-progress',

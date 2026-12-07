@@ -1,0 +1,65 @@
+.life-weeks-scroll {
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.life-weeks-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: max-content;
+}
+
+.life-weeks-row {
+  display: grid;
+  grid-template-columns: 1.4rem max-content;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.life-weeks-label {
+  color: var(--color-muted);
+  font-size: 9px;
+  line-height: 1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.life-weeks-cells {
+  display: grid;
+  grid-template-columns: repeat(52, 7px);
+  gap: 2px;
+}
+
+.life-weeks-cell {
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+}
+
+.life-weeks-cell[data-kind="future"] {
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.life-weeks-cell[data-kind="unconfirmed"] {
+  background: var(--color-border);
+}
+
+.life-weeks-cell[data-current="true"] {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.life-weeks-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.life-weeks-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}

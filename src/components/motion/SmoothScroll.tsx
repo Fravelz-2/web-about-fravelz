@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";
 
@@ -12,6 +13,8 @@ gsap.registerPlugin(ScrollTrigger);
  * Keep ScrollTrigger refreshes for layout after fonts/images.
  */
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+
   useEffect(() => {
     const refresh = () => ScrollTrigger.refresh();
     requestAnimationFrame(refresh);
@@ -26,7 +29,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       window.removeEventListener("load", refresh);
       window.removeEventListener("resize", refresh);
     };
-  }, []);
+  }, [pathname]);
 
   return <>{children}</>;
 }

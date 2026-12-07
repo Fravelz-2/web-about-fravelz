@@ -3,7 +3,7 @@ export const siteConfig = {
   fullName: "Francisco Javier Vélez Otavo",
   title: "Fravelz — Sobre mí",
   description:
-    "Historia personal de Fravelz: película de scroll, proyectos maker, valores, mundos, hobbies y el plan de 9 fases de vida.",
+    "Historia personal de Fravelz: película de scroll, proyectos web, valores, mundos, hobbies y el plan de 9 fases de vida.",
   url: "https://about-fravelz.vercel.app",
   portfolioUrl: "https://fravelz.vercel.app",
   email: "fravelz@proton.me",

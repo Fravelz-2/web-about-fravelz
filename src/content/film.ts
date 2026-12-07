@@ -55,7 +55,7 @@ export const filmFrameArc = {
 } as const;
 
 export const filmMeta = {
-  id: "pelicula",
+  id: "vida",
   hint: "Scroll para proyectar · subir para rebobinar",
   endHint: "Continúa hacia los proyectos",
   yearsLaterLabel: "Años después",
@@ -183,8 +183,9 @@ export const filmScenes: FilmScene[] = [
     chapter: "Fin del acto I",
     title: "Lo que construyo",
     body: [
-      "Hasta aquí, la memoria. Ahora, los capítulos que aún se escriben: proyectos, experimentos y visiones.",
-      "Baja un poco más para entrar al universo maker.",
+      "Esta historia no lo cuenta todo. Es un resumen de algunos puntos de vista que recuerdo, no el 100 % de mi vida.",
+      "Sigo detallándola y mejorándola: la narración cambia, aparecen textos nuevos y se suman párrafos de lo que vivo hoy.",
+      "Sigue en Proyectos para ver mis webs y perfiles.",
     ],
     visual: "/images/logo-fravelz.png",
     ken: "out",
@@ -216,9 +217,8 @@ export function cueForFrame(
 }
 
 export const navItems = [
-  { id: "pelicula", label: "Película" },
   { id: "proyectos", label: "Proyectos" },
-  { id: "vida", label: "Vida" },
-  { id: "fases", label: "Fases" },
+  { id: "valores", label: "Valores" },
   { id: "conectar", label: "Conectar" },
+  { id: "vida", label: "Vida" },
 ] as const;

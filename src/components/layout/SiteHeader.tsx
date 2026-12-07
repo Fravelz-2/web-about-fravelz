@@ -1,13 +1,21 @@
 "use client";
 
-import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navItems } from "@/content/film";
 import { cn } from "@/lib/cn";
+import { BrandSwitch } from "./brand";
+
+/** Línea bajo cada enlace del menú: crece con hover y foco (como en ayudando-ando). */
+const navUnderline =
+  "bg-glow pointer-events-none absolute bottom-1 left-1/2 h-0.5 w-0 -translate-x-1/2 transition-[width] duration-300 ease-out group-hover:w-[calc(100%-0.5rem)] group-focus-visible:w-[calc(100%-0.5rem)]";
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  const isCurrent = (id: string) => pathname === `/${id}`;
+  const onTools = pathname === "/" || pathname.startsWith("/herramientas");
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -15,27 +23,6 @@ export function SiteHeader() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const sections = navItems
-      .map((item) => document.getElementById(item.id))
-      .filter(Boolean) as HTMLElement[];
-
-    if (!sections.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target?.id) setActive(visible.target.id);
-      },
-      { rootMargin: "-35% 0px -45% 0px", threshold: [0.1, 0.35, 0.6] },
-    );
-
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -58,7 +45,7 @@ export function SiteHeader() {
   }, [open]);
   const onNavKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
     const links = Array.from(
-      e.currentTarget.querySelectorAll<HTMLAnchorElement>("a[href^='#']"),
+      e.currentTarget.querySelectorAll<HTMLAnchorElement>("a[data-nav-link]"),
     );
     if (!links.length) return;
     const idx = links.indexOf(document.activeElement as HTMLAnchorElement);
@@ -83,40 +70,50 @@ export function SiteHeader() {
       style={{ paddingTop: "var(--safe-top)" }}
     >
       <div className="section-pad mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4">
-        <a
-          href="#pelicula"
-          className="font-display text-paper hover:text-glow inline-flex items-center gap-2.5 text-lg tracking-tight transition-colors"
-        >
-          <Image
-            src="/logo.png"
-            alt=""
-            width={28}
-            height={28}
-            className="size-7 rounded-md"
-            priority
-          />
-          Fravelz
-        </a>
+        <BrandSwitch />
 
         <nav
           className="hidden items-center gap-1 md:flex"
           aria-label="Secciones"
           onKeyDown={onNavKeyDown}
         >
+          <Link
+            href="/"
+            data-nav-link
+            className={cn(
+              "group relative rounded-full px-3 py-1.5 text-sm transition-[color,letter-spacing,background] duration-300 hover:tracking-wide",
+              onTools ? "text-glow" : "text-paper-muted hover:text-paper",
+            )}
+            aria-current={onTools ? "page" : undefined}
+          >
+            Inicio
+            <span
+              aria-hidden
+              className={cn(navUnderline, onTools && "w-[calc(100%-0.5rem)]")}
+            />
+          </Link>
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.id}
-              href={`#${item.id}`}
+              href={`/${item.id}`}
+              data-nav-link
               className={cn(
-                "rounded-full px-3 py-1.5 text-sm transition-[color,letter-spacing,background] duration-300 hover:tracking-wide",
-                active === item.id
-                  ? "bg-paper/8 text-glow"
+                "group relative rounded-full px-3 py-1.5 text-sm transition-[color,letter-spacing,background] duration-300 hover:tracking-wide",
+                isCurrent(item.id)
+                  ? "text-glow"
                   : "text-paper-muted hover:text-paper",
               )}
-              aria-current={active === item.id ? "true" : undefined}
+              aria-current={isCurrent(item.id) ? "page" : undefined}
             >
               {item.label}
-            </a>
+              <span
+                aria-hidden
+                className={cn(
+                  navUnderline,
+                  isCurrent(item.id) && "w-[calc(100%-0.5rem)]",
+                )}
+              />
+            </Link>
           ))}
         </nav>
 
@@ -141,18 +138,30 @@ export function SiteHeader() {
           aria-label="Secciones móvil"
           onKeyDown={onNavKeyDown}
         >
+          <Link
+            href="/"
+            data-nav-link
+            className={cn(
+              "rounded-xl px-3 py-3 text-base",
+              onTools ? "text-glow" : "text-paper",
+            )}
+            onClick={() => setOpen(false)}
+          >
+            Inicio
+          </Link>
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.id}
-              href={`#${item.id}`}
+              href={`/${item.id}`}
+              data-nav-link
               className={cn(
                 "rounded-xl px-3 py-3 text-base",
-                active === item.id ? "bg-paper/8 text-glow" : "text-paper",
+                isCurrent(item.id) ? "text-glow" : "text-paper",
               )}
               onClick={() => setOpen(false)}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
       </div>

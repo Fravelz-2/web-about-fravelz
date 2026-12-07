@@ -29,11 +29,13 @@ export const WEB_PORTS = {
   todoList: 3013,
   comvelzAgency: 3014,
   videoStudio: 3015,
-  vidaRpg: 3016,
   ayudandoAndo: 3017,
   minutosBogota: 3018,
   perspectivaNoticias: 3019,
   spiderman: 3020,
+  mejoresIdeas: 3021,
+  geonexus: 3022,
+  icfesAdmin: 3023,
 } as const;
 
 function pick(port: number, prod: string, path?: string): string;
@@ -70,7 +72,6 @@ export const webs = {
     "https://comvelz-agency.vercel.app/",
   ),
   videoStudio: pick(WEB_PORTS.videoStudio, "https://video-studio-nu.vercel.app/"),
-  vidaRpg: pick(WEB_PORTS.vidaRpg, "https://vida-rpg-web.vercel.app/"),
   ayudandoAndo: pick(WEB_PORTS.ayudandoAndo, "https://ayudando-ando.vercel.app/"),
   minutosBogota: pick(
     WEB_PORTS.minutosBogota,
@@ -84,4 +85,18 @@ export const webs = {
     WEB_PORTS.spiderman,
     "https://spiderman-bnd-landing-eight.vercel.app/",
   ),
+  mejoresIdeas: pick(WEB_PORTS.mejoresIdeas, undefined),
+  geonexus: pick(WEB_PORTS.geonexus, undefined),
+  icfesAdmin: pick(WEB_PORTS.icfesAdmin, undefined),
 } as const;
+
+/**
+ * Enlace a la sección de la app (`#app`) de una web, donde se descarga el APK.
+ * `path` es la página pública que contiene esa sección (por defecto, la portada).
+ * Sin URL base (web sin publicar) no hay enlace.
+ */
+export function appLink(url: string | undefined, path = "/"): string | undefined {
+  if (!url) return undefined;
+  const base = url.replace(/[#?].*$/, "").replace(/\/$/, "");
+  return `${base}${path}#app`;
+}

@@ -1,3 +1,5 @@
+import { webs } from "@/lib/webs";
+
 export type MakerChapter = {
   id: string;
   title: string;
@@ -24,7 +26,7 @@ const chapters: readonly MakerChapter[] = [
     image: "/images/proyectos/portafolio.webp",
     imageAlt: "Inicio del portafolio web de Fravelz en tema oscuro",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    siteUrl: "https://fravelz.vercel.app",
+    siteUrl: webs.portfolio,
     repoUrl: "https://github.com/FraVelz/WEB-Fravelz",
   },
   {
@@ -37,6 +39,7 @@ const chapters: readonly MakerChapter[] = [
     image: "/images/proyectos/blender.webp",
     imageAlt: "Escenario de Minecraft en Blender con un creeper brillante",
     stack: ["Next.js", "Three.js", "TypeScript", "Tailwind CSS"],
+    siteUrl: webs.blender,
     status: "En desarrollo",
   },
   {
@@ -49,6 +52,7 @@ const chapters: readonly MakerChapter[] = [
     image: "/images/proyectos/fv.webp",
     imageAlt: "Inicio de la web FV con el logo en blanco sobre fondo negro",
     stack: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
+    siteUrl: webs.fv,
     status: "En desarrollo",
   },
   {

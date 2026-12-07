@@ -7,7 +7,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Valores",
   description:
-    "Quién soy hoy: valores, hitos, mundos y hobbies.",
+    "Quién soy hoy: ética, valores sociales y políticos, y creencias.",
   alternates: { canonical: "/valores" },
 };
 

@@ -26,6 +26,9 @@ export function ConnectFeature() {
         >
           {connect.githubLabel}
         </MagneticLink>
+        <span className="border-paper/20 bg-paper/5 text-paper inline-flex w-full max-w-full items-center justify-center rounded-full border px-6 py-3 text-sm font-medium select-all sm:w-auto sm:justify-start">
+          {connect.discordLabel}: {siteConfig.discord}
+        </span>
         <MagneticLink
           href={siteConfig.portfolioUrl}
           external

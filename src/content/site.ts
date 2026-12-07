@@ -61,6 +61,7 @@ export const connect = {
   lead: "Si algo de esta historia resuena, escríbeme. Si buscas la cara profesional — proyectos web, stack y certificaciones — está en el portafolio de código.",
   emailLabel: "Correo",
   githubLabel: "GitHub",
+  discordLabel: "Discord",
   portfolioLabel: "Portafolio profesional",
   portfolioHint: "fravelz.vercel.app — Fravelz como desarrollador (WEB-Fravelz)",
   closing: "Gracias por llegar hasta aquí. Cuídate.",

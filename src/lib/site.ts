@@ -1,3 +1,5 @@
+import { webs } from "./webs";
+
 export const siteConfig = {
   name: "Fravelz",
   fullName: "Francisco Javier Vélez Otavo",
@@ -5,9 +7,10 @@ export const siteConfig = {
   description:
     "Historia personal de Fravelz: película de scroll, proyectos web, valores, mundos, hobbies y el plan de 9 fases de vida.",
   url: "https://about-fravelz.vercel.app",
-  portfolioUrl: "https://fravelz.vercel.app",
+  portfolioUrl: webs.portfolio,
   email: "fravelz@proton.me",
   github: "https://github.com/FraVelz",
+  discord: "fravelz",
   location: "Bogotá, Colombia",
   ogImage: "/images/image-hero.png",
   locale: "es_CO",

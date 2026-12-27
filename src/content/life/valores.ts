@@ -1,5 +1,5 @@
 // Valores que me definen: ética, moral, sociales, políticos y creencias.
-// Fuente en notas: Notas-Personales-Markdown/0. Meta/valores-personales.md
+// Fuente en notas: Notas-Personales-Markdown/_Otros/0. Meta/10. valores-personales.md
 
 export type ValueItem = {
   id: string;

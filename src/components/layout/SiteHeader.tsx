@@ -99,9 +99,7 @@ export function SiteHeader() {
               data-nav-link
               className={cn(
                 "group relative rounded-full px-3 py-1.5 text-sm transition-[color,letter-spacing,background] duration-300 hover:tracking-wide",
-                isCurrent(item.id)
-                  ? "text-glow"
-                  : "text-paper-muted hover:text-paper",
+                isCurrent(item.id) ? "text-glow" : "text-paper-muted hover:text-paper",
               )}
               aria-current={isCurrent(item.id) ? "page" : undefined}
             >

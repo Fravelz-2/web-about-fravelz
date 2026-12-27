@@ -43,10 +43,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/logo-gato.png", type: "image/png" },
-    ],
+    icon: [{ url: "/favicon.ico" }, { url: "/logo-gato.png", type: "image/png" }],
     apple: [{ url: "/apple-touch-icon.png" }],
   },
   authors: [{ name: siteConfig.fullName, url: siteConfig.url }],

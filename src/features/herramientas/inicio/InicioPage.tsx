@@ -19,9 +19,9 @@ export default function InicioPage() {
         <section className="border-border bg-surface rounded-2xl border p-6 md:p-8">
           <h2 className="text-text mb-3 text-xl font-semibold">Sobre las fases</h2>
           <p className="text-muted mb-4 leading-relaxed">
-            Cada fase de mi plan de vida (son 9) tiene su contador. El
-            título nombra la etapa y la descripción es una pregunta orientativa sobre lo
-            que pide ese tramo, no una lista de metas exactas.
+            Cada fase de mi plan de vida (son 9) tiene su contador. El título nombra la
+            etapa y la descripción es una pregunta orientativa sobre lo que pide ese
+            tramo, no una lista de metas exactas.
           </p>
           <p className="text-muted mb-4 leading-relaxed">
             Si todo sale bien, los primeros plazos pueden parecer demasiado amplios. La
@@ -45,11 +45,7 @@ export default function InicioPage() {
           </ul>
         </section>
 
-        <section
-          id="semanas"
-          aria-labelledby="semanas-heading"
-          className="scroll-mt-20"
-        >
+        <section id="semanas" aria-labelledby="semanas-heading" className="scroll-mt-20">
           <h2 id="semanas-heading" className="text-text mb-4 text-xl font-semibold">
             Mi vida en semanas
           </h2>

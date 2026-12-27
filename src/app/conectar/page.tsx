@@ -3,8 +3,7 @@ import { ConnectFeature } from "@/features/connect/ConnectFeature";
 
 export const metadata: Metadata = {
   title: "Conectar",
-  description:
-    "Cómo encontrarme y seguir los canales.",
+  description: "Cómo encontrarme y seguir los canales.",
   alternates: { canonical: "/conectar" },
 };
 

@@ -53,9 +53,7 @@ export function PhasesFeature() {
               aria-current={current ? "step" : undefined}
               className={cn(
                 "flex gap-3 rounded-2xl border p-4",
-                current
-                  ? "border-glow/50 bg-glow/15"
-                  : "border-paper/10 bg-ink-soft/40",
+                current ? "border-glow/50 bg-glow/15" : "border-paper/10 bg-ink-soft/40",
               )}
             >
               <span className="text-glow mt-0.5">

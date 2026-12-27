@@ -39,7 +39,8 @@ function applyOrbit(cards: HTMLElement[], progress: number) {
     const z = Math.cos(rad) * zDepth - zDepth;
     const scale = gsap.utils.clamp(0.5, 1, 1 - abs * 0.28);
     // Fade agresivo: solo la card activa (y un poco la vecina) se ven
-    const autoAlpha = abs < 0.55 ? 1 : abs < 1.05 ? gsap.utils.clamp(0, 0.35, 1.05 - abs) : 0;
+    const autoAlpha =
+      abs < 0.55 ? 1 : abs < 1.05 ? gsap.utils.clamp(0, 0.35, 1.05 - abs) : 0;
     const focus = gsap.utils.clamp(0, 1, 1 - abs * 1.5);
     const isActive = abs < 0.45;
 

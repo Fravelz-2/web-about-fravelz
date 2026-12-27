@@ -14,13 +14,7 @@ const toolLinks = [
 const linkClass =
   "text-mist hover:text-glow focus-visible:text-glow inline-flex cursor-pointer items-center gap-2 text-sm transition-colors";
 
-function Column({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
+function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <nav aria-label={title}>
       <h2 className="text-paper-muted text-xs font-semibold tracking-[0.18em] uppercase">
@@ -53,8 +47,8 @@ export function SiteFooter() {
               <BrandNames className="text-paper text-lg font-medium" />
             </div>
             <p className="text-mist mt-4 text-sm leading-relaxed">
-              Memoria personal de Fravelz: una película de scroll, proyectos,
-              valores y el plan de 9 fases de vida.
+              Memoria personal de Fravelz: una película de scroll, proyectos, valores y el
+              plan de 9 fases de vida.
             </p>
             <a
               href={`mailto:${siteConfig.email}`}

@@ -11,11 +11,15 @@ test.describe("smoke", () => {
   test("home (/) muestra las herramientas", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#main-content")).toBeVisible();
-    await expect(page.getByRole("navigation", { name: "Herramientas" })).toBeVisible();
+    await expect(
+      page.locator("#main-content").getByRole("navigation", { name: "Herramientas" }),
+    ).toBeVisible();
     await expect(page.locator("#vida")).toHaveCount(0);
   });
 
-  test("home (/) muestra las fases entre la imagen y su cuenta regresiva", async ({ page }) => {
+  test("home (/) muestra las fases entre la imagen y su cuenta regresiva", async ({
+    page,
+  }) => {
     await page.goto("/");
     const order = await page.evaluate(() =>
       ["inicio", "fases", "countdowns"].map((id) => {
@@ -59,7 +63,10 @@ test.describe("smoke", () => {
 
   test("el menú navega entre páginas sin recargar el documento", async ({ page }) => {
     await page.goto("/vida");
-    await page.locator('nav[aria-label="Secciones"]').getByRole("link", { name: "Valores" }).click();
+    await page
+      .locator('nav[aria-label="Secciones"]')
+      .getByRole("link", { name: "Valores" })
+      .click();
     await expect(page).toHaveURL(/\/valores$/);
     await expect(page.locator("#valores")).toBeVisible();
     await expect(page.locator("#vida")).toHaveCount(0);

@@ -1,10 +1,6 @@
 import { Section } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
-import {
-  getPersonalInfo,
-  getPersonalStats,
-  values,
-} from "@/content/life/personal";
+import { getPersonalInfo, getPersonalStats, values } from "@/content/life/personal";
 import { valueGroups } from "@/content/life/valores";
 
 export function LifeFeature() {

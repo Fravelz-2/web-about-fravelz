@@ -1,5 +1,5 @@
-import { lifePhases } from '@/content/life/phases';
-import { getAge, getCurrentPhase } from '@/lib/lifeNow';
+import { lifePhases } from "@/content/life/phases";
+import { getAge, getCurrentPhase } from "@/lib/lifeNow";
 
 // Información personal real de Fravelz
 // Basado en notas personales de ~/Documentos/personal/Notas-Personales-Markdown
@@ -42,11 +42,11 @@ export function getPersonalInfo(now: Date = new Date()): PersonalInfo {
   const phase = getCurrentPhase(now);
 
   return {
-    name: 'Francisco Vélez',
-    alias: 'Fravelz',
-    birthDate: '2008-05-19',
+    name: "Francisco Vélez",
+    alias: "Fravelz",
+    birthDate: "2008-05-19",
     age,
-    location: 'Bogotá, Colombia',
+    location: "Bogotá, Colombia",
     currentPhase: phase.id,
     totalPhases: lifePhases.length,
 
@@ -55,13 +55,13 @@ export function getPersonalInfo(now: Date = new Date()): PersonalInfo {
       long: `Vivo en Bogotá. Planifico lo que quiero lograr y avanzo paso a paso: aprender cosas nuevas cada día, construir lo que me propongo y ser constante.
 
 Quiero aportar un grano positivo al mundo, aunque sea pequeño y cercano.`,
-      quote: 'Un grano positivo a la vez.',
+      quote: "Un grano positivo a la vez.",
     },
 
     contact: {
-      email: 'fravelz@proton.me',
-      youtube: '@fravelz-games',
-      github: 'FraVelz',
+      email: "fravelz@proton.me",
+      youtube: "@fravelz-games",
+      github: "FraVelz",
     },
 
     currentFocus: {
@@ -78,19 +78,19 @@ export function getPersonalStats(now: Date = new Date()) {
   const age = getAge(now);
 
   return [
-    { label: 'Edad', value: String(age), suffix: 'años', icon: 'lucide:cake' },
-    { label: 'Ciudad', value: 'Bogotá', suffix: '', icon: 'lucide:map-pin' },
+    { label: "Edad", value: String(age), suffix: "años", icon: "lucide:cake" },
+    { label: "Ciudad", value: "Bogotá", suffix: "", icon: "lucide:map-pin" },
     {
-      label: 'Estilo de vida',
-      value: 'Sin alcohol ni tabaco',
-      suffix: '',
-      icon: 'lucide:leaf',
+      label: "Estilo de vida",
+      value: "Sin alcohol ni tabaco",
+      suffix: "",
+      icon: "lucide:leaf",
     },
     {
-      label: 'Lo que busco',
-      value: 'Aprender y aportar',
-      suffix: '',
-      icon: 'lucide:target',
+      label: "Lo que busco",
+      value: "Aprender y aportar",
+      suffix: "",
+      icon: "lucide:target",
     },
   ];
 }
@@ -98,85 +98,81 @@ export function getPersonalStats(now: Date = new Date()) {
 // Valores y principios
 export const values = [
   {
-    id: 'orden',
-    title: 'Orden y control',
-    description:
-      'Quiero tener las cosas ordenadas y saber qué hago y por qué.',
-    icon: 'lucide:list-checks',
+    id: "orden",
+    title: "Orden y control",
+    description: "Quiero tener las cosas ordenadas y saber qué hago y por qué.",
+    icon: "lucide:list-checks",
   },
   {
-    id: 'disciplina',
-    title: 'Disciplina y constancia',
-    description:
-      'Avanzar un poco cada día, aunque no tenga ganas.',
-    icon: 'lucide:repeat',
+    id: "disciplina",
+    title: "Disciplina y constancia",
+    description: "Avanzar un poco cada día, aunque no tenga ganas.",
+    icon: "lucide:repeat",
   },
   {
-    id: 'aprendizaje',
-    title: 'Aprender siempre',
-    description:
-      'Estoy aprendiendo cosas nuevas y quiero seguir haciéndolo.',
-    icon: 'lucide:book-open',
+    id: "aprendizaje",
+    title: "Aprender siempre",
+    description: "Estoy aprendiendo cosas nuevas y quiero seguir haciéndolo.",
+    icon: "lucide:book-open",
   },
   {
-    id: 'innovacion',
-    title: 'Innovación',
+    id: "innovacion",
+    title: "Innovación",
     description:
-      'Quiero probar ideas nuevas y buscar mejores maneras de hacer las cosas.',
-    icon: 'lucide:lightbulb',
+      "Quiero probar ideas nuevas y buscar mejores maneras de hacer las cosas.",
+    icon: "lucide:lightbulb",
   },
   {
-    id: 'independencia',
-    title: 'Independencia',
-    description:
-      'Quiero valerme por mí mismo y tomar mis propias decisiones.',
-    icon: 'lucide:compass',
+    id: "independencia",
+    title: "Independencia",
+    description: "Quiero valerme por mí mismo y tomar mis propias decisiones.",
+    icon: "lucide:compass",
   },
   {
-    id: 'sin-pareja',
-    title: 'Mi tiempo, mis prioridades',
+    id: "sin-pareja",
+    title: "Mi tiempo, mis prioridades",
     description:
-      'Nunca he tenido pareja y no está en mis planes. Prefiero dedicar mi tiempo a lo que estoy construyendo.',
-    icon: 'lucide:hourglass',
+      "Nunca he tenido pareja y no está en mis planes. Prefiero dedicar mi tiempo a lo que estoy construyendo.",
+    icon: "lucide:hourglass",
   },
 ];
 
 // Lo que estoy aprendiendo AHORA
 export const currentLearning = [
   {
-    skill: 'Blender (Motion Graphics)',
+    skill: "Blender (Motion Graphics)",
     level: 65,
-    description: 'Logo sting, animaciones 2D/3D para Fravelz Games',
-    priority: 'high',
+    description: "Logo sting, animaciones 2D/3D para Fravelz Games",
+    priority: "high",
   },
   {
-    skill: 'Edición de Video (CapCut)',
+    skill: "Edición de Video (CapCut)",
     level: 70,
-    description: 'Shorts verticales 9:16, cortes rápidos, subtítulos',
-    priority: 'high',
+    description: "Shorts verticales 9:16, cortes rápidos, subtítulos",
+    priority: "high",
   },
   {
-    skill: 'Krita (Dibujo 2D)',
+    skill: "Krita (Dibujo 2D)",
     level: 40,
-    description: 'Para la película de Minecraft y assets del canal',
-    priority: 'medium',
+    description: "Para la película de Minecraft y assets del canal",
+    priority: "medium",
   },
   {
-    skill: 'LMMS (Producción Musical)',
+    skill: "LMMS (Producción Musical)",
     level: 50,
-    description: 'Beats originales para videos',
-    priority: 'medium',
+    description: "Beats originales para videos",
+    priority: "medium",
   },
   {
-    skill: 'React + TypeScript',
+    skill: "React + TypeScript",
     level: 75,
-    description: 'Para crear herramientas que necesito',
-    priority: 'low',
+    description: "Para crear herramientas que necesito",
+    priority: "low",
   },
   {
-    skill: 'Mecanografía',
+    skill: "Mecanografía",
     level: 80,
-    description: 'Velocidad y precisión en español e inglés',
-    priority: 'medium',
+    description: "Velocidad y precisión en español e inglés",
+    priority: "medium",
   },
 ];

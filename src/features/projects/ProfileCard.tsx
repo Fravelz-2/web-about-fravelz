@@ -15,7 +15,9 @@ export function ProfileImage({
   sizes: string;
 }) {
   return (
-    <div className={`bg-ink relative w-full overflow-hidden ${className ?? "aspect-video"}`}>
+    <div
+      className={`bg-ink relative w-full overflow-hidden ${className ?? "aspect-video"}`}
+    >
       <Image
         src={profile.image}
         alt={profile.imageAlt}
@@ -53,7 +55,10 @@ export function ProfileLinks({ profile }: { profile: MakerChapter }) {
           rel="noopener noreferrer"
           className={linkClass}
         >
-          <Icon name={isGithubSite ? "lucide:github" : "lucide:external-link"} size={16} />
+          <Icon
+            name={isGithubSite ? "lucide:github" : "lucide:external-link"}
+            size={16}
+          />
           {isGithubSite ? "Ver perfil" : "Ver sitio"}
         </a>
       ) : null}

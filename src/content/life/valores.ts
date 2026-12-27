@@ -38,8 +38,7 @@ export const valueGroups: ValueGroup[] = [
       {
         id: "respeto",
         title: "Respeto",
-        description:
-          "Trato con respeto a las personas, aunque piensen distinto a mí.",
+        description: "Trato con respeto a las personas, aunque piensen distinto a mí.",
         icon: "lucide:handshake",
       },
       {
@@ -63,8 +62,7 @@ export const valueGroups: ValueGroup[] = [
       {
         id: "humildad",
         title: "Humildad",
-        description:
-          "Reconozco mis errores y acepto que puedo aprender de los demás.",
+        description: "Reconozco mis errores y acepto que puedo aprender de los demás.",
         icon: "lucide:sprout",
       },
       {
@@ -99,8 +97,7 @@ export const valueGroups: ValueGroup[] = [
       {
         id: "educacion",
         title: "Educación",
-        description:
-          "Es una de las mejores formas de cambiar una vida y una sociedad.",
+        description: "Es una de las mejores formas de cambiar una vida y una sociedad.",
         icon: "lucide:graduation-cap",
       },
       {
@@ -208,8 +205,7 @@ export const valueGroups: ValueGroup[] = [
       {
         id: "mercado",
         title: "Mercado con reglas claras",
-        description:
-          "Creo en una economía de mercado con reglas claras y justas.",
+        description: "Creo en una economía de mercado con reglas claras y justas.",
         icon: "lucide:store",
       },
       {

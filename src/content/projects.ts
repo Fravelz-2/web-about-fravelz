@@ -40,7 +40,6 @@ const chapters: readonly MakerChapter[] = [
     imageAlt: "Escenario de Minecraft en Blender con un creeper brillante",
     stack: ["Next.js", "Three.js", "TypeScript", "Tailwind CSS"],
     siteUrl: webs.blender,
-    status: "En desarrollo",
   },
   {
     id: "fv",

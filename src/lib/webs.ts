@@ -47,7 +47,7 @@ function pick(port: number, prod: string | undefined, path = "/") {
 export const webs = {
   portfolio: pick(WEB_PORTS.portfolio, "https://fravelz.vercel.app/"),
   about: pick(WEB_PORTS.about, "https://web-about-fravelz.vercel.app/"),
-  blender: pick(WEB_PORTS.blender, undefined),
+  blender: pick(WEB_PORTS.blender, "https://web-blender-ten.vercel.app/"),
   fv: pick(WEB_PORTS.fv, "https://fv-hazel.vercel.app/"),
   frontendMentor: pick(
     WEB_PORTS.frontendMentor,

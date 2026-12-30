@@ -46,7 +46,7 @@ function pick(port: number, prod: string | undefined, path = "/") {
 
 export const webs = {
   portfolio: pick(WEB_PORTS.portfolio, "https://fravelz.vercel.app/"),
-  about: pick(WEB_PORTS.about, "https://about-fravelz.vercel.app/"),
+  about: pick(WEB_PORTS.about, "https://web-about-fravelz.vercel.app/"),
   blender: pick(WEB_PORTS.blender, undefined),
   fv: pick(WEB_PORTS.fv, undefined),
   frontendMentor: pick(
@@ -60,13 +60,13 @@ export const webs = {
     "https://fravelz.github.io/WEB-Notas-de-Hacking/",
     "/WEB-Notas-de-Hacking/",
   ),
-  starcrypt: pick(WEB_PORTS.starcrypt, "https://starcrypt-uvz1.vercel.app/"),
-  webMarcadores: pick(WEB_PORTS.webMarcadores, "https://web-marcadores.vercel.app/"),
-  prosperity: pick(WEB_PORTS.prosperity, "https://prosperity-six.vercel.app/"),
+  starcrypt: pick(WEB_PORTS.starcrypt, "https://starcrypt-fawn.vercel.app/"),
+  webMarcadores: pick(WEB_PORTS.webMarcadores, "https://web-marcadores-woad.vercel.app/"),
+  prosperity: pick(WEB_PORTS.prosperity, "https://web-prosperity.vercel.app/"),
   todoList: pick(WEB_PORTS.todoList, "https://web-to-do-list-pi.vercel.app/"),
   comvelzAgency: pick(WEB_PORTS.comvelzAgency, "https://comvelz-agency.vercel.app/"),
   videoStudio: pick(WEB_PORTS.videoStudio, "https://video-studio-nu.vercel.app/"),
-  ayudandoAndo: pick(WEB_PORTS.ayudandoAndo, "https://ayudando-ando.vercel.app/"),
+  ayudandoAndo: pick(WEB_PORTS.ayudandoAndo, "https://ayudando-ando-beta.vercel.app/"),
   minutosBogota: pick(WEB_PORTS.minutosBogota, "https://minutos-bogota.vercel.app/"),
   perspectivaNoticias: pick(
     WEB_PORTS.perspectivaNoticias,

@@ -10,7 +10,7 @@
 
 <p align="center">Una sola web personal: vida (película de scroll), proyectos, valores, fases y contacto.</p>
 
-Sitio en [about-fravelz.vercel.app](https://about-fravelz.vercel.app). Absorbe lo que antes eran `fravelz-tanstack-web` (identidad, valores, mundos, hobbies y 9 fases) y `WEB-Time` (cuadrícula de vida y herramientas de tiempo).
+Sitio en [web-about-fravelz.vercel.app](https://web-about-fravelz.vercel.app). Absorbe lo que antes eran `fravelz-tanstack-web` (identidad, valores, mundos, hobbies y 9 fases) y `WEB-Time` (cuadrícula de vida y herramientas de tiempo).
 
 <p align="center">
   <a href="https://github.com/FraVelz/web-about-fravelz/actions/workflows/ci.yml"><img src="https://github.com/FraVelz/web-about-fravelz/actions/workflows/ci.yml/badge.svg" alt="Estado de CI"></a>

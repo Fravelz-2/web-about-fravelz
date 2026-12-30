@@ -10,7 +10,7 @@
 
 <p align="center">One personal site: scroll film, web projects, life, phases, and contact.</p>
 
-Live at [about-fravelz.vercel.app](https://about-fravelz.vercel.app). Absorbs what used to be `fravelz-tanstack-web` (identity, values, worlds, hobbies, and the 9 life phases) and `WEB-Time` (life grid and time tools).
+Live at [web-about-fravelz.vercel.app](https://web-about-fravelz.vercel.app). Absorbs what used to be `fravelz-tanstack-web` (identity, values, worlds, hobbies, and the 9 life phases) and `WEB-Time` (life grid and time tools).
 
 <p align="center">
   <a href="https://github.com/FraVelz/web-about-fravelz/actions/workflows/ci.yml"><img src="https://github.com/FraVelz/web-about-fravelz/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>

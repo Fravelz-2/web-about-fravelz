@@ -9,7 +9,7 @@ export const siteConfig = {
   url: "https://web-about-fravelz.vercel.app",
   portfolioUrl: webs.portfolio,
   email: "fravelz@proton.me",
-  github: "https://github.com/FraVelz",
+  github: "https://github.com/Fravelz-2",
   discord: "fravelz",
   location: "Bogotá, Colombia",
   ogImage: "/images/image-hero.png",

@@ -61,7 +61,7 @@ Quiero aportar un grano positivo al mundo, aunque sea pequeño y cercano.`,
     contact: {
       email: "fravelz@proton.me",
       youtube: "@fravelz-games",
-      github: "FraVelz",
+      github: "Fravelz-2",
     },
 
     currentFocus: {

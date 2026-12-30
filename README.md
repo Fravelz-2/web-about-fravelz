@@ -13,7 +13,7 @@
 Sitio en [web-about-fravelz.vercel.app](https://web-about-fravelz.vercel.app). Absorbe lo que antes eran `fravelz-tanstack-web` (identidad, valores, mundos, hobbies y 9 fases) y `WEB-Time` (cuadrícula de vida y herramientas de tiempo).
 
 <p align="center">
-  <a href="https://github.com/FraVelz/web-about-fravelz/actions/workflows/ci.yml"><img src="https://github.com/FraVelz/web-about-fravelz/actions/workflows/ci.yml/badge.svg" alt="Estado de CI"></a>
+  <a href="https://github.com/Fravelz-2/web-about-fravelz/actions/workflows/ci.yml"><img src="https://github.com/Fravelz-2/web-about-fravelz/actions/workflows/ci.yml/badge.svg" alt="Estado de CI"></a>
 </p>
 
 <p align="center">
@@ -63,7 +63,7 @@ pnpm dev
 
 ## Contribuir
 
-Repositorio de [FraVelz](https://github.com/FraVelz).
+Repositorio de [Fravelz-2](https://github.com/Fravelz-2).
 
 ## Licencia
 

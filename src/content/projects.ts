@@ -27,7 +27,7 @@ const chapters: readonly MakerChapter[] = [
     imageAlt: "Inicio del portafolio web de Fravelz en tema oscuro",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     siteUrl: webs.portfolio,
-    repoUrl: "https://github.com/FraVelz/WEB-Fravelz",
+    repoUrl: "https://github.com/Fravelz-2/WEB-Fravelz",
   },
   {
     id: "blender",
@@ -53,19 +53,18 @@ const chapters: readonly MakerChapter[] = [
     imageAlt: "Inicio de la web FV con el logo en blanco sobre fondo negro",
     stack: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
     siteUrl: webs.fv,
-    status: "En desarrollo",
   },
   {
     id: "github",
     title: "Perfil de GitHub",
-    repo: "FraVelz",
+    repo: "Fravelz-2",
     tag: "Identidad en código",
     summary:
       "El README de mi perfil: quién soy, mi stack de frontend, backend, datos y herramientas, mis páginas principales y mis estadísticas.",
     image: "/images/proyectos/github.webp",
     imageAlt: "Ilustración de una persona programando frente a tres monitores",
     stack: ["Markdown", "GitHub"],
-    siteUrl: "https://github.com/FraVelz",
+    siteUrl: "https://github.com/Fravelz-2",
   },
 ];
 

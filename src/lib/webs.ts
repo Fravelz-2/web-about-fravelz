@@ -48,7 +48,7 @@ export const webs = {
   portfolio: pick(WEB_PORTS.portfolio, "https://fravelz.vercel.app/"),
   about: pick(WEB_PORTS.about, "https://web-about-fravelz.vercel.app/"),
   blender: pick(WEB_PORTS.blender, undefined),
-  fv: pick(WEB_PORTS.fv, undefined),
+  fv: pick(WEB_PORTS.fv, "https://fv-hazel.vercel.app/"),
   frontendMentor: pick(
     WEB_PORTS.frontendMentor,
     "https://frontend-mentor-nextjs-one.vercel.app/",

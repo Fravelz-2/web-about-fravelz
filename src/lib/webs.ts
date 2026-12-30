@@ -53,7 +53,7 @@ export const webs = {
     WEB_PORTS.frontendMentor,
     "https://frontend-mentor-nextjs-one.vercel.app/",
   ),
-  fvStore: pick(WEB_PORTS.fvStore, "https://fv-store.vercel.app/"),
+  fvStore: pick(WEB_PORTS.fvStore, "https://fv-store-phi.vercel.app/"),
   icfesMaster: pick(WEB_PORTS.icfesMaster, "https://icfes-master.vercel.app/"),
   notasHacking: pick(
     WEB_PORTS.notasHacking,

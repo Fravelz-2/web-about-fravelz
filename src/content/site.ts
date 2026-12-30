@@ -63,7 +63,7 @@ export const connect = {
   githubLabel: "GitHub",
   discordLabel: "Discord",
   portfolioLabel: "Portafolio profesional",
-  portfolioHint: "fravelz.vercel.app — Fravelz como desarrollador (WEB-Fravelz)",
+  portfolioHint: "web-fravelz.vercel.app — Fravelz como desarrollador (WEB-Fravelz)",
   closing: "Gracias por llegar hasta aquí. Cuídate.",
 } as const;
 
